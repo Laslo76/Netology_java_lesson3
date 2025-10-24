@@ -49,12 +49,19 @@ public class Main {
         return scanner.nextInt();
     }
 
+    private int taxIncome(int income) {
+        return income / 100 * 6;
+    }
+
+    private int taxIncomeMinusExpenses(int income, int expenses) {
+        return Math.max(0, (income - expenses) / 100 * 15);
+    }
+
     private void switchTax(int income, int expenses) {
         int economy = 0;
         int tax, enotherTax;
-        int taxUSNDohody = income / 100 * 6;
-        int Pribyl = income - expenses;
-        int taxUSNDmR = (Pribyl > 0) ? Pribyl / 100 * 15 : 0;
+        int taxUSNDohody = taxIncome(income);
+        int taxUSNDmR = taxIncomeMinusExpenses(income, expenses);
 
         if (taxUSNDohody < taxUSNDmR) {
             System.out.println("Мы советуем Вам УСН доходы");
